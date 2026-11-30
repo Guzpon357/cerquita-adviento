@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es" data-theme="noche">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cerquita · Calendario de adviento digital personalizado</title>
+<meta name="description" content="Regala un calendario de adviento digital: 24 puertas con fotos, mensajes, notas de voz y canciones que se abren una por día. Pago único de S/ 9.90.">
+<meta name="theme-color" content="#0e1a2f">
+<meta property="og:title" content="Cerquita · Un calendario de adviento hecho por ti">
+<meta property="og:description" content="24 puertas con fotos, mensajes y notas de voz. Una sorpresa cada día de diciembre. S/ 9.90.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  .nav { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; height: 70px; }
+  .logo { font-family: 'Fraunces'; font-weight: 800; font-size: 24px; text-decoration: none; }
+  .logo span { color: var(--t1); }
+  .hero { position: relative; z-index: 1; display: grid; gap: 40px; align-items: center; padding: 30px 0 80px; }
+  @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr .95fr; padding: 40px 0 100px; } }
+  .hero h1 { font-size: clamp(42px, 7vw, 76px); margin: 14px 0 18px; font-weight: 700; }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p.lead { font-size: 19px; color: var(--muted); max-width: 520px; margin: 0 0 28px; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .trust { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .phone { width: min(340px, 86vw); margin: 0 auto; background: #070d18; border-radius: 42px; padding: 14px; box-shadow: 0 40px 80px rgba(0,0,0,.5), inset 0 0 0 2px #253250; transform: rotate(2deg); }
+  .screen { background: var(--bg2); border-radius: 30px; padding: 26px 14px 18px; overflow: hidden; max-height: 560px; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
+  .screen .who { text-align: center; font-family: 'Fraunces'; font-weight: 800; font-size: 44px; color: var(--gold); margin: 2px 0 14px; }
+  .screen .grid { gap: 6px; grid-template-columns: repeat(4, 1fr); }
+  .screen .tile .door { font-size: 18px; padding: 5px 7px; }
+  .screen .tile.big .door { font-size: 40px; }
+  .light-s { background: #faf5ec; color: #2a2118; position: relative; z-index: 1; }
+  .light-s .eyebrow { color: #c8553d; }
+  .sec { padding: 80px 0; }
+  .sec h2 { font-size: clamp(32px, 5vw, 48px); margin: 10px 0 14px; }
+  .sec .sub { color: #6b5b4a; font-size: 18px; max-width: 620px; }
+  .steps { display: grid; gap: 16px; margin-top: 36px; }
+  @media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .stepc { background: #fff; border: 1px solid #eadfcb; border-radius: 22px; padding: 26px; }
+  .stepc .k { font-family: 'Fraunces'; font-weight: 800; font-size: 46px; color: #c8553d; line-height: 1; }
+  .stepc h3 { font-size: 24px; margin: 12px 0 6px; }
+  .stepc p { margin: 0; color: #6b5b4a; }
+  .feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 30px; }
+  @media (min-width: 760px) { .feats { grid-template-columns: repeat(4, 1fr); } }
+  .feat { border-radius: 20px; padding: 22px; color: #fff7ea; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
+  .feat b { font-family: 'Fraunces'; font-size: 22px; }
+  .feat span { font-size: 30px; }
+  .who-grid { display: grid; gap: 14px; margin-top: 30px; }
+  @media (min-width: 760px) { .who-grid { grid-template-columns: repeat(3, 1fr); } }
+  .quote { background: #fff; border-radius: 22px; padding: 24px; border: 1px solid #eadfcb; }
+  .quote .t { font-family: 'Fraunces'; font-size: 22px; line-height: 1.25; }
+  .quote p { color: #6b5b4a; margin: 10px 0 0; }
+  .late { background: #2a2118; color: #faf5ec; border-radius: 28px; padding: 36px 28px; display: grid; gap: 18px; align-items: center; }
+  @media (min-width: 760px) { .late { grid-template-columns: 1fr auto; padding: 44px; } }
+  .late h2 { color: #e0ad4f; margin: 0; }
+  .late p { margin: 8px 0 0; color: #d9ccb8; }
+  .price { text-align: center; }
+  .pcard { max-width: 440px; margin: 30px auto 0; background: #fff; border-radius: 28px; padding: 34px 28px; border: 2px solid #e0ad4f; box-shadow: 0 20px 50px rgba(42,33,24,.12); }
+  .pcard .amt { font-family: 'Fraunces'; font-weight: 800; font-size: 72px; line-height: 1; }
+  .pcard .amt small { font-size: 26px; vertical-align: top; }
+  .pcard ul { text-align: left; padding: 0; list-style: none; margin: 22px 0 26px; }
+  .pcard li { padding: 7px 0 7px 30px; position: relative; }
+  .pcard li::before { content: '✦'; position: absolute; left: 4px; color: #c8553d; }
+  details.faq { border-bottom: 1px solid #eadfcb; padding: 18px 0; }
+  details.faq summary { font-weight: 700; font-size: 18px; cursor: pointer; list-style: none; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::after { content: '+'; float: right; color: #c8553d; font-size: 22px; line-height: 1; }
+  details.faq[open] summary::after { content: '–'; }
+  details.faq p { color: #6b5b4a; margin: 10px 0 0; }
+  footer { background: var(--bg); color: var(--muted); text-align: center; padding: 40px 20px; font-size: 14px; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a class="logo" href="/">Cerquita<span>.</span></a><a class="btn sm ghost" href="/crear">Crear el mío</a></nav>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Calendario de adviento digital</p>
+      <h1>24 puertas para quien <em>quieres</em>, una por día.</h1>
+      <p class="lead">Esconde fotos, mensajes, notas de voz y canciones detrás de cada puerta. Le mandas un enlace y cada mañana de diciembre se abre una sorpresa nueva, esté donde esté.</p>
+      <div class="ctas"><a class="btn" href="/crear">Crear mi calendario · S/ 9.90</a><a class="btn ghost" href="/c/demo">Ver un ejemplo</a></div>
+      <p class="trust">Pago único con Yape · Lo armas en 10 minutos desde el celular</p>
+    </div>
+    <div class="phone"><div class="screen"><p class="eyebrow" style="text-align:center;margin:0">Para ti, de Andrés</p><div class="who">Lucía</div><div class="grid" id="mock"></div></div></div>
+  </section>
+</div>
+
+<div class="light-s">
+  <section class="sec wrap">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Lo armas hoy, lo disfruta todo diciembre</h2>
+    <div class="steps">
+      <div class="stepc"><div class="k">1</div><h3>Personalízalo</h3><p>Pon su nombre, elige el estilo y llena las 24 puertas con lo que quieras. Gratis hasta que lo actives.</p></div>
+      <div class="stepc"><div class="k">2</div><h3>Actívalo</h3><p>Pagas S/ 9.90 una sola vez con Yape y recibes un enlace único para regalar.</p></div>
+      <div class="stepc"><div class="k">3</div><h3>Envíalo</h3><p>Se lo mandas por WhatsApp. Cada día se desbloquea una puerta y las de mañana se quedan cerradas 🤫.</p></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0">
+    <p class="eyebrow">Detrás de cada puerta</p>
+    <h2>Mucho más que un mensaje</h2>
+    <div class="feats">
+      <div class="feat" style="background:#c8553d"><span>📷</span><b>Fotos de ustedes</b></div>
+      <div class="feat" style="background:#2f6b5a"><span>🎙️</span><b>Notas de voz con tu voz</b></div>
+      <div class="feat" style="background:#233a63"><span>🎵</span><b>Canciones de Spotify o YouTube</b></div>
+      <div class="feat" style="background:#b98326"><span>🎟️</span><b>Vales, retos y planes</b></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0">
+    <p class="eyebrow">Para quién</p>
+    <h2>Para que se sienta cerquita</h2>
+    <div class="who-grid">
+      <div class="quote"><div class="t">Tu pareja</div><p>Una cuenta regresiva a Navidad con sus recuerdos, chistes internos y planes juntos.</p></div>
+      <div class="quote"><div class="t">La familia que está lejos</div><p>Para el hijo que estudia afuera o la mamá que vive en otro país: tu voz y tus fotos cada mañana.</p></div>
+      <div class="quote"><div class="t">Tu mejor amiga</div><p>24 días de memes, recuerdos y vales por salidas pendientes.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:80px">
+    <div class="late">
+      <div><h2 class="serif" style="font-size:clamp(28px,4vw,40px)">¿Ya empezó diciembre? Llegas a tiempo.</h2><p>Las puertas de los días que ya pasaron se abren de inmediato y las demás siguen su curso. Y si te falta llenar alguna, puedes agregarla después.</p></div>
+      <a class="btn" href="/crear">Empezar ahora</a>
+    </div>
+  </section>
+
+  <section class="sec wrap price" style="padding-top:0">
+    <p class="eyebrow">Precio</p>
+    <h2>Menos que un chocolate de adviento</h2>
+    <div class="pcard">
+      <div class="amt"><small>S/</small>9.90</div>
+      <div style="color:#6b5b4a">pago único · sin suscripción</div>
+      <ul>
+        <li>24 puertas con texto, foto, audio y canción</li>
+        <li>3 estilos para elegir</li>
+        <li>Puertas que se abren solas cada día</li>
+        <li>Puedes editarlo durante todo diciembre</li>
+        <li>Se ve perfecto en el celular</li>
+      </ul>
+      <a class="btn block" href="/crear">Crear mi calendario</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" style="padding-top:0;max-width:760px">
+    <p class="eyebrow">Preguntas</p>
+    <h2>Lo que nos preguntan</h2>
+    <details class="faq"><summary>¿Tiene que descargar una app?</summary><p>No. Es un enlace que se abre en el navegador del celular o la computadora.</p></details>
+    <details class="faq"><summary>¿Puede abrir todas las puertas de golpe?</summary><p>No. Cada puerta se abre el día que le toca (hora de Perú). Si intenta abrirla antes, le pediremos paciencia 😉.</p></details>
+    <details class="faq"><summary>¿Tengo que llenar las 24 puertas hoy?</summary><p>No. Puedes activarlo y seguir llenando las puertas que faltan durante diciembre con tu enlace privado de edición.</p></details>
+    <details class="faq"><summary>¿Cómo pago?</summary><p>Con Yape (o Plin) por S/ 9.90. Pones tu número de operación y lo activamos en pocos minutos.</p></details>
+    <details class="faq"><summary>¿Quién puede ver mi calendario?</summary><p>Solo quien tenga el enlace. No aparece en buscadores ni en ningún listado público.</p></details>
+  </section>
+</div>
+<footer><a class="logo" href="/" style="color:var(--ink)">Cerquita<span>.</span></a><p>Calendarios de adviento digitales · Hecho en Perú 🇵🇪</p></footer>
+
+<script type="module">
+  import { layout, snow, el } from '/common.js';
+  snow(40);
+  const g = document.getElementById('mock');
+  const open = new Set([1, 2, 3, 5]);
+  for (const t of layout('cerquita-landing')) {
+    g.append(el('div', { class: `tile ${t.size} ${t.color} ${t.n === 24 ? 'gift' : ''} ${open.has(t.n) ? 'ready' : ''}` },
+      el('div', { class: 'back' }), el('div', { class: 'door' }, el('span', { class: 'pat' }), String(t.n))));
+  }
+</script>
+</body>
+</html>
