@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin · Cerquita</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  main { max-width: 720px; margin: 30px auto; padding: 0 16px; }
+  .it { background: #fff; border: 1px solid #eadfcb; border-radius: 16px; padding: 16px; margin-top: 12px; }
+  .it .op { font-size: 24px; font-weight: 700; letter-spacing: .04em; }
+  .it .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .muted { color: #7a6a58; font-size: 14px; }
+  .bar { display: flex; gap: 8px; margin-top: 12px; }
+  .bar input { flex: 1; }
+</style>
+</head>
+<body class="light">
+<main>
+  <h1>Pagos pendientes</h1>
+  <div id="login"><label>Clave de admin</label><div class="bar"><input type="password" id="key"><button class="btn dark sm" id="enter">Entrar</button></div></div>
+  <div id="panel" hidden>
+    <div class="bar"><button class="btn sm" id="refresh">Actualizar</button><input type="text" id="q" placeholder="Buscar calendario por ID"><button class="btn sm ghost" id="find">Buscar</button></div>
+    <div id="found"></div>
+    <div id="list"></div>
+  </div>
+</main>
+<script type="module">
+  import { el, toast } from '/common.js';
+  let key = sessionStorage.getItem('ck') || '';
+  const $ = (s) => document.querySelector(s);
+  const api = async (path, opts = {}) => {
+    const r = await fetch(path, { ...opts, headers: { 'Content-Type': 'application/json', 'x-admin-key': key } });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || r.status);
+    return j;
+  };
+  async function load() {
+    try {
+      const { items } = await api('/api/admin');
+      sessionStorage.setItem('ck', key);
+      $('#login').hidden = true; $('#panel').hidden = false;
+      $('#list').replaceChildren(...(items.length ? items.map(card) : [el('p', { class: 'muted' }, 'No hay pagos pendientes 🎉')]));
+    } catch (e) { toast('Error: ' + e.message); $('#login').hidden = false; }
+  }
+  function card(p) {
+    const act = async (action) => {
+      let reason;
+      if (action === 'reject') { reason = prompt('Motivo (lo verá el cliente):', 'No encontramos un Yape con ese número de operación.'); if (reason === null) return; }
+      try { await api('/api/admin', { method: 'POST', body: JSON.stringify({ id: p.id, action, reason }) }); toast(action === 'approve' ? 'Activado ✓' : 'Rechazado'); load(); }
+      catch (e) { toast(e.message); }
+    };
+    const wa = p.phone ? 'https://wa.me/' + (p.phone.replace(/\D/g, '').length === 9 ? '51' : '') + p.phone.replace(/\D/g, '') + '?text=' + encodeURIComponent(`Hola ${p.name}, tu calendario Cerquita para ${p.to} ya está activo 🎁 Entra con tu enlace de edición para compartirlo.`) : null;
+    return el('div', { class: 'it' },
+      el('div', { class: 'muted' }, new Date(p.at).toLocaleString('es-PE'), ' · ', p.id),
+      el('div', { class: 'op' }, 'Op. ', p.op),
+      el('div', {}, el('b', {}, p.name), p.phone ? ' · ' + p.phone : ''),
+      el('div', { class: 'muted' }, `Calendario de ${p.from} para ${p.to}`),
+      el('div', { class: 'row' },
+        el('button', { class: 'btn sm', onclick: () => act('approve') }, '✓ Aprobar'),
+        el('button', { class: 'btn sm ghost', onclick: () => act('reject') }, 'Rechazar'),
+        wa ? el('a', { class: 'btn sm dark', href: wa, target: '_blank' }, 'Avisar por WhatsApp') : null));
+  }
+  $('#enter').onclick = () => { key = $('#key').value; load(); };
+  $('#refresh').onclick = load;
+  $('#find').onclick = async () => {
+    try {
+      const c = await api('/api/admin?id=' + encodeURIComponent($('#q').value.trim()));
+      $('#found').replaceChildren(el('div', { class: 'it' }, el('b', {}, `${c.from} → ${c.to}`), el('div', { class: 'muted' }, `Estado: ${c.status} · ${c.filled}/24 puertas · creado ${new Date(c.createdAt).toLocaleString('es-PE')}`),
+        el('div', { class: 'row' }, c.status !== 'paid' ? el('button', { class: 'btn sm', onclick: async () => { await api('/api/admin', { method: 'POST', body: JSON.stringify({ id: c.id, action: 'approve' }) }); toast('Activado ✓'); $('#find').click(); } }, 'Activar manualmente') : null)));
+    } catch (e) { toast(e.message); }
+  };
+  if (key) load();
+</script>
+</body>
+</html>
