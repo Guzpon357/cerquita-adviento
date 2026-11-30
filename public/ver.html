@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu calendario de adviento · Cerquita</title>
+<meta name="theme-color" content="#0e1a2f">
+<meta property="og:title" content="Alguien te preparó un calendario de adviento 🎁">
+<meta property="og:description" content="24 puertas, una por día. Toca para abrir.">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body { min-height: 100vh; overflow-x: hidden; }
+  main { position: relative; z-index: 1; }
+  .intro { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 30px 20px; transition: opacity .6s, transform .6s; }
+  .intro h1 { font-size: clamp(30px, 8vw, 46px); margin: 10px 0 34px; font-weight: 700; }
+  .intro.leave { opacity: 0; transform: scale(.96); pointer-events: none; }
+  .env { position: relative; width: min(300px, 78vw); aspect-ratio: 1.45; border: 0; background: none; padding: 0; perspective: 900px; }
+  .env .body { position: absolute; inset: 0; background: var(--paper); border-radius: 10px; box-shadow: 0 22px 50px rgba(0,0,0,.4); overflow: hidden; }
+  .env .body::before, .env .body::after { content: ''; position: absolute; bottom: 0; width: 60%; height: 100%; background: #eadcc1; }
+  .env .body::before { left: 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+  .env .body::after { right: 0; clip-path: polygon(100% 0, 100% 100%, 0 100%); background: #e4d4b6; }
+  .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 52%; background: #f0e3c9; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s cubic-bezier(.4,.1,.2,1); z-index: 2; filter: drop-shadow(0 3px 2px rgba(0,0,0,.12)); }
+  .env.open .flap { transform: rotateX(180deg); z-index: 0; }
+  .env .seal { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); z-index: 3; width: 74px; height: 74px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #d8664c, #9b2d22 70%); box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 0 0 5px rgba(0,0,0,.12);
+    display: grid; place-items: center; color: #fbe1c8; font-family: 'Fraunces'; font-weight: 800; font-size: 30px; transition: .5s; animation: pulse 2.4s infinite; }
+  @keyframes pulse { 50% { transform: translate(-50%, -50%) scale(1.07); } }
+  .env.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(1.6); animation: none; }
+  .env .name { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); z-index: 3; font-family: 'Fraunces'; font-style: italic; font-size: 20px; color: #6b4f33; white-space: nowrap; }
+  .tap { margin-top: 26px; font-size: 14px; color: var(--muted); letter-spacing: .04em; }
+
+  .cal { display: none; padding: 36px 0 60px; }
+  .cal.show { display: block; animation: fade .8s; }
+  @keyframes fade { from { opacity: 0; } }
+  .cal header { text-align: center; margin-bottom: 26px; padding: 0 10px; }
+  .cal header h1 { font-size: clamp(56px, 18vw, 120px); margin: 6px 0 12px; font-weight: 800; color: var(--gold); }
+  .cal header p { max-width: 520px; margin: 0 auto; color: var(--muted); white-space: pre-wrap; }
+  .cal .meta { text-align: center; color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .banner { position: sticky; top: 0; z-index: 5; background: var(--gold); color: #241a0b; font-size: 14px; text-align: center; padding: 8px 12px; font-weight: 500; }
+  .foot { text-align: center; margin-top: 46px; font-size: 14px; color: var(--muted); }
+  .foot a { color: var(--gold); font-weight: 700; }
+  .state { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 30px; }
+  .state h1 { font-size: 34px; }
+</style>
+</head>
+<body>
+<main id="app"><div class="state"><p class="tap">Cargando…</p></div></main>
+<div class="modal" id="modal"><div class="card" id="card"></div></div>
+<script type="module" src="/ver.js"></script>
+</body>
+</html>
