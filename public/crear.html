@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crea tu calendario · Cerquita</title>
+<meta name="theme-color" content="#faf5ec">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/styles.css">
+<style>
+  body.light { padding-bottom: 110px; }
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(250,245,236,.92); backdrop-filter: blur(8px); border-bottom: 1px solid #eadfcb; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; max-width: 760px; }
+  .logo { font-family: 'Fraunces'; font-weight: 800; font-size: 22px; text-decoration: none; color: #2a2118; }
+  .logo span { color: #c8553d; }
+  .saved { font-size: 13px; color: #7a6a58; }
+  .ed { max-width: 760px; }
+  section.box { background: #fff; border: 1px solid #eadfcb; border-radius: 20px; padding: 22px 20px; margin: 18px 0; }
+  section.box h2 { font-size: 26px; margin: 0 0 4px; }
+  .step { display: inline-block; font-size: 12px; font-weight: 700; color: #c8553d; letter-spacing: .12em; text-transform: uppercase; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
+  .themes { display: flex; gap: 10px; flex-wrap: wrap; }
+  .sw { border: 2px solid transparent; border-radius: 14px; padding: 6px; background: #f6efe2; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: #2a2118; }
+  .sw i { width: 34px; height: 34px; border-radius: 9px; display: block; }
+  .sw.on { border-color: #c8553d; background: #fff; }
+  .linkbox { background: #fff6e0; border: 1px dashed #d9a441; border-radius: 14px; padding: 12px 14px; font-size: 14px; margin-top: 16px; }
+  .linkbox code { word-break: break-all; font-size: 12.5px; display: block; margin: 6px 0 8px; color: #6b4f33; }
+  .prog { height: 8px; background: #efe5d3; border-radius: 9px; overflow: hidden; margin: 12px 0 4px; }
+  .prog i { display: block; height: 100%; background: linear-gradient(90deg, #c8553d, #e0ad4f); width: 0; transition: width .3s; }
+  .day { border: 1px solid #eadfcb; border-radius: 14px; margin-top: 10px; overflow: hidden; background: #fffdf8; }
+  .day > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+  .day > summary::-webkit-details-marker { display: none; }
+  .day .n { font-family: 'Fraunces'; font-weight: 800; font-size: 22px; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: #efe5d3; color: #2a2118; flex: none; }
+  .day.filled .n { background: #c8553d; color: #fff; }
+  .day .sum { flex: 1; min-width: 0; font-size: 14px; color: #7a6a58; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .day .icons { font-size: 14px; }
+  .day .inner { padding: 0 14px 16px; }
+  .tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .tool { border: 1.5px solid #e2d6c1; background: #fff; border-radius: 999px; padding: 8px 13px; font-size: 14px; font-weight: 500; color: #2a2118; }
+  .tool.rec { background: #c8553d; color: #fff; border-color: #c8553d; animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .7; } }
+  .media { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .media img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; }
+  .media audio { height: 38px; max-width: 240px; }
+  .rm { border: 0; background: none; color: #b8433a; font-size: 13px; text-decoration: underline; padding: 0; }
+  .pay .price { font-family: 'Fraunces'; font-weight: 800; font-size: 44px; color: #2a2118; }
+  .pay .price small { font-size: 15px; font-family: 'DM Sans'; font-weight: 500; color: #7a6a58; }
+  .yapebox { background: #f7effa; border-radius: 16px; padding: 16px; margin-top: 14px; }
+  .yapebox ol { margin: 6px 0 0; padding-left: 20px; }
+  .yapebox .num { font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+  .status { border-radius: 14px; padding: 14px 16px; margin-top: 12px; font-weight: 500; }
+  .status.pending { background: #fff3d6; }
+  .status.paid { background: #e3f4e8; }
+  .status.rejected { background: #fde4e0; }
+  .share { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: #fffdf8; border-top: 1px solid #eadfcb; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .bar .wrap { display: flex; gap: 10px; max-width: 760px; padding: 0; }
+  .bar .btn { flex: 1; }
+  .start { max-width: 520px; margin: 40px auto; }
+  .start h1 { font-size: 40px; margin: 8px 0; }
+  .or { text-align: center; color: #7a6a58; font-size: 13px; margin: 12px 0; }
+</style>
+</head>
+<body class="light">
+<div class="top"><div class="wrap"><a class="logo" href="/">Cerquita<span>.</span></a><span class="saved" id="saved"></span></div></div>
+<main class="wrap ed" id="app"></main>
+<script type="module" src="/crear.js"></script>
+</body>
+</html>
